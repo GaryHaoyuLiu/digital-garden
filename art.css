@@ -1,0 +1,36 @@
+/* Shadows, foliage, fronds: three planes on each side, no external dependencies. */
+#curtain,#motif { overflow:hidden; pointer-events:none; }
+#curtain { visibility:hidden; contain:strict; isolation:isolate; }
+#curtain>.canopy {position:absolute; inset:-3% auto -3% -4px; width:calc(81% + 4px); transform-origin:0 50%;}
+#curtain>.canopy.east {left:auto;right:-4px; transform-origin:100% 50%}
+#curtain>.plane-1 {width:72%;top:-8%;bottom:-7%}
+#curtain>.plane-2 {width:46%;top:-10%;bottom:-13%}
+#curtain>.canopy svg,#motif>svg {display:block; width:100%; height:100%; stroke:none; fill:none;}
+#curtain>.canopy.east svg {transform:scaleX(-1)}
+#curtain[data-active] {visibility:visible}
+#curtain[data-active]>.canopy {will-change:transform}
+#motif>svg {overflow:visible; opacity:.9;}
+#motif>svg * {vector-effect:non-scaling-stroke}
+#motif .rule {animation:ga-measure 8.6s cubic-bezier(.33,0,.35,1) infinite alternate}
+@keyframes ga-measure {0%,6%{transform:translate(0,0)}38%,48%{transform:translate(var(--mid-x),var(--mid-y))}93%,100%{transform:translate(var(--end-x),var(--end-y))}}
+#motif .scan {animation:ga-spin 14s linear infinite;transform-box:view-box}
+@keyframes ga-spin {to{transform:rotate(360deg)}}
+#motif .response {animation:ga-response 14s linear infinite;animation-delay:var(--phase);transform-box:fill-box;transform-origin:center}
+@keyframes ga-response {0%{transform:scale(.32);opacity:0}1.5%{opacity:.98}10%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
+#motif .cut {animation:ga-spin 84s linear infinite;transform-box:view-box}
+#motif .facet {animation:ga-gleam 11s ease-in-out infinite;animation-delay:var(--phase);fill:currentColor;stroke:none;opacity:0}
+@keyframes ga-gleam {0%,34%,100%{opacity:0}16%{opacity:.135}}
+#motif .star {animation:ga-breathe 5.2s ease-in-out infinite; animation-delay:var(--phase);transform-origin:center;transform-box:fill-box}
+@keyframes ga-breathe {0%,100%{transform:scale(.83);opacity:.51}32%{transform:scale(1.43);opacity:1}55%{transform:scale(.93);opacity:.68}}
+#motif .thread {animation:ga-trace var(--period) linear infinite;stroke-dasharray:5 2 .4 92.6;stroke-width:1.7;opacity:.93;stroke-linecap:round}
+@keyframes ga-trace {from{stroke-dashoffset:7.4}to{stroke-dashoffset:-92.6}}
+#motif .carrier {animation:ga-carrier var(--period) linear infinite}
+@keyframes ga-carrier {to{transform:translateX(var(--shift))}}
+#motif .sample {transform-origin:center;transform-box:fill-box;animation:ga-sample var(--period) cubic-bezier(.3642,0,.6358,1) infinite;animation-delay:var(--phase)}
+@keyframes ga-sample {0%,100%{transform:translateY(var(--top))}50%{transform:translateY(var(--bottom))}}
+body:has(#sheet[open]) #motif *, body[data-changing] #motif * {animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce) {
+  #motif *,#curtain * {animation:none!important}
+  #motif .response,#motif .sample,#motif .thread{display:none}
+}
+

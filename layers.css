@@ -1,0 +1,15 @@
+/* Five original PNG plates, with one common camera. Loaded after garden.css. */
+#portal {background:#0a2116; isolation:isolate;}
+#portal::before,#portal::after {content:none}
+#portal img {position:absolute; pointer-events:none; user-select:none; display:block;}
+#portal .gp-grove {inset:-3%;width:106%;height:106%;object-fit:cover;z-index:-1;filter:saturate(.82);transform:translate3d(calc(var(--gx,0px)*-.86),calc(var(--gy,0px)*-.86),0)}
+#portal .arbor {background:none;transform:translate3d(calc(var(--gx,0px)*-.32),calc(var(--gy,0px)*-.32),0)}
+#portal .arbor img {inset:0;width:100%;height:100%}
+#portal .gp-glade {animation:glade-light 7s ease-in-out alternate infinite}
+#portal .gp-iron {filter:drop-shadow(0 4px 10px #0a211692)}
+#portal .gp-sill {bottom:-7%;right:-10%;width:78%;height:43%;z-index:2;transform-origin:64% 100%;transform:translate3d(calc(var(--gx,0px)*.66),calc(var(--gy,0px)*.5),0);animation:glade-wind 9s ease-in-out alternate infinite}
+#portal .gp-bough {top:-10%;right:-4%;width:70%;height:57%;z-index:3;transform-origin:85% 0;transform:translate3d(calc(var(--gx,0px)*1.17),calc(var(--gy,0px)*.82),0);animation:glade-wind 7s ease-in-out alternate-reverse infinite}
+@keyframes glade-light {from {opacity:.8}to {opacity:1}}
+@keyframes glade-wind {from {rotate:-.75deg}to {rotate:.8deg}}
+@media(max-width:800px) and (orientation:portrait){#portal .gp-sill{width:148%}#portal .gp-bough{height:45%;width:120%}}
+@media(prefers-reduced-motion:reduce){#portal img{animation:none!important;transform:none!important}}

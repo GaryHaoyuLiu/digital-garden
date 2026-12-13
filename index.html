@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10241b">
+  <meta name="description" content="A digital garden of field notes on perception, making, and everyday life.">
+  <title>Digital Garden</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/bloom.svg">
+  <link rel="stylesheet" href="./garden.css">
+  <link rel="stylesheet" href="./layers.css">
+  <script defer src="./content/notes.js"></script>
+  <link rel="stylesheet" href="./art.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./bloom-hit.js"></script>
+  <script defer src="./markdown.js"></script>
+  <script defer src="./garden.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="center" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10a7 7 0 1 1 14 0v11M9 21V11a3 3 0 0 1 6 0v10"/></symbol>
+  </svg>
+
+  <main id="gate">
+    <div id="portal" aria-hidden="true">
+  <img class="gp-grove" src="./assets/gate/grove.png" alt="" draggable="false">
+  <div class="arbor">
+    <img class="gp-glade" src="./assets/gate/glade.png" alt="" draggable="false">
+    <img class="gp-iron" src="./assets/gate/arbor.png" alt="" draggable="false">
+  </div>
+  <img class="gp-sill" src="./assets/gate/blades.png" alt="" draggable="false">
+  <img class="gp-bough" src="./assets/gate/branches.png" alt="" draggable="false">
+</div>
+    <div id="contents">
+      <h1 lang="en"><span id="owner"></span><span id="title">Digital Garden</span></h1>
+      <nav id="choices" aria-label="花园入口"></nav>
+    </div>
+  </main>
+  <div id="inside" hidden>
+    <div id="grove" aria-hidden="true"></div>
+    <div id="motif" aria-hidden="true"></div>
+    <div id="near" aria-hidden="true">
+      <div id="blades" class="sprite"><img alt="" src="./assets/blades.webp" draggable="false"></div>
+      <div id="clusters"></div>
+      <div id="branches" class="sprite"><img alt="" src="./assets/branches.webp" draggable="false"></div>
+    </div>
+    <nav id="map" role="tablist" aria-label="花园分区"></nav>
+    <main id="garden" aria-label="在当前花区内上下滚动。选择上方标签切换花区。"></main>
+    <nav id="turner" aria-label="循环浏览手记">
+      <button id="previous" aria-label="上一张" title="上一张 (↑)"><svg><use href="#arrow"/></svg></button>
+      <output id="position" aria-live="polite"></output>
+      <button id="following" aria-label="下一张" title="下一张 (↓)"><svg><use href="#arrow"/></svg></button>
+    </nav>
+    <button id="pollen" class="blossom" aria-haspopup="dialog" aria-label="打开本栏目录"><svg id="petalHit" aria-hidden="true" viewBox="0 0 80 64" preserveAspectRatio="none"><path id="petalPath" fill="transparent" stroke="none"/></svg></button>
+    <nav id="tools" aria-label="花园工具">
+      <button id="reset" class="round" title="返回花园入口" aria-label="返回花园入口"><svg><use href="#center"/></svg></button>
+      <button id="wind" class="round" title="开启叶声" aria-label="叶声" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+      <button id="index" class="round" aria-haspopup="dialog" aria-label="手记目录" title="手记目录 (I)"><svg><use href="#menu"/></svg></button>
+    </nav>
+  </div>
+  <div id="curtain" aria-hidden="true" hidden></div>
+  <div id="fade" aria-hidden="true" hidden></div>
+  <div id="announce" role="status"></div>
+  <dialog id="sheet" aria-labelledby="heading">
+    <nav class="bar" aria-label="文章导航">
+      <button id="dismiss" title="返回花园 (Esc)" autofocus><svg><use href="#arrow"/></svg>返回花园</button>
+      <button id="list" class="inline"><svg><use href="#menu"/></svg>手记目录</button>
+    </nav>
+    <img id="sprig" alt="" draggable="false">
+    <article id="paper"></article>
+  </dialog>
+  <noscript>请开启 JavaScript 以浏览这座数字花园。</noscript>
+</body>
+</html>
+
+
